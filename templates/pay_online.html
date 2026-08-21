@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Pay Online - Bisworupa Healthcare{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <h1>Pay Online</h1>
+
+    <p>
+        Make your healthcare payment request online.
+    </p>
+
+
+    <form method="POST">
+
+        <label>Patient Name</label>
+
+        <input type="text"
+               name="patient_name"
+               required>
+
+
+        <label>Phone Number</label>
+
+        <input type="text"
+               name="phone"
+               required>
+
+
+        <label>Amount</label>
+
+        <input type="number"
+               name="amount"
+               step="0.01"
+               required>
+
+
+        <button type="submit">
+            Continue Payment
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

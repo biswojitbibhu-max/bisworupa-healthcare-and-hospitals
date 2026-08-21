@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}International Patients - Bisworupa Healthcare{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <h1>International Patients</h1>
+
+    <p>
+        We welcome patients from different countries and
+        provide assistance throughout their healthcare journey.
+    </p>
+
+
+    <form method="POST">
+
+        <label>Full Name</label>
+
+        <input type="text"
+               name="name"
+               required>
+
+
+        <label>Email</label>
+
+        <input type="email"
+               name="email"
+               required>
+
+
+        <label>Phone</label>
+
+        <input type="text"
+               name="phone"
+               required>
+
+
+        <label>Country</label>
+
+        <input type="text"
+               name="country"
+               required>
+
+
+        <label>Treatment Required</label>
+
+        <input type="text"
+               name="treatment">
+
+
+        <label>Message</label>
+
+        <textarea name="message"
+                  rows="5"></textarea>
+
+
+        <button type="submit">
+            Submit Request
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

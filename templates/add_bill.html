@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h1>Create Bill</h1>
+
+    <form method="POST">
+
+        <label>Patient</label>
+
+        <select name="patient_id" required>
+
+            <option value="">
+                Select Patient
+            </option>
+
+            {% for patient in patients %}
+
+            <option value="{{ patient.id }}">
+                {{ patient.name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>Amount</label>
+
+        <input
+            type="number"
+            name="amount"
+            step="0.01"
+            min="0"
+            required
+        >
+
+        <label>Description</label>
+
+        <textarea
+            name="description"
+            placeholder="Consultation, medicine, room charges..."
+        ></textarea>
+
+        <button class="btn" type="submit">
+            Create Bill
+        </button>
+
+        <a
+            class="cancel-btn"
+            href="{{ url_for('billing') }}"
+        >
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

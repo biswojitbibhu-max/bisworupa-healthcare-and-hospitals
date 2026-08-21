@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h1>Billing</h1>
+        <p>Manage patient bills</p>
+    </div>
+
+    <a
+        class="btn"
+        href="{{ url_for('add_bill') }}"
+    >
+        + Create Bill
+    </a>
+
+</div>
+
+<div class="table-container">
+
+<table>
+
+    <thead>
+
+        <tr>
+            <th>ID</th>
+            <th>Patient</th>
+            <th>Amount</th>
+            <th>Description</th>
+            <th>Date</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for bill in bills %}
+
+        <tr>
+
+            <td>{{ bill.id }}</td>
+
+            <td>
+                {{ bill.patient_name }}
+            </td>
+
+            <td>
+                ₹{{ "%.2f"|format(bill.amount) }}
+            </td>
+
+            <td>
+                {{ bill.description }}
+            </td>
+
+            <td>
+                {{ bill.bill_date }}
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+
+            <td colspan="5" class="empty">
+                No bills found.
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h1>Patients</h1>
+        <p>Manage hospital patients</p>
+    </div>
+
+    <a class="btn" href="{{ url_for('add_patient') }}">
+        + Add Patient
+    </a>
+
+</div>
+
+<div class="table-container">
+
+<table>
+
+    <thead>
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Phone</th>
+            <th>Disease</th>
+            <th>Action</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for patient in patients %}
+
+        <tr>
+
+            <td>{{ patient.id }}</td>
+            <td>{{ patient.name }}</td>
+            <td>{{ patient.age }}</td>
+            <td>{{ patient.gender }}</td>
+            <td>{{ patient.phone }}</td>
+            <td>{{ patient.disease }}</td>
+
+            <td>
+
+                <a
+                    class="delete-btn"
+                    href="{{ url_for('delete_patient', id=patient.id) }}"
+                    onclick="return confirm('Delete this patient?')"
+                >
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="7" class="empty">
+                No patients found.
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bisworupa Healthcare</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='bisworupa.png') }}" class="img1" alt="Hospital">
+            <img src="{{ url_for('static', filename='doctors7.png') }}" class="img2" alt="Hospital">
+            <img src="{{ url_for('static', filename='quotes.png') }}" class="img3" alt="Hospital">
+
+
+        </div>
+        <div class="topbar-contact">
+            <a href="tel:+918596871383">
+                <i class="fa-solid fa-phone"></i>
+                +91 8596871383
+            </a>
+            <a href="mailto:biswojitbibhu@gmail.com">
+                <i class="fa-solid fa-envelope"></i>
+                biswojitbibhu@gmail.com
+            </a>
+            <a href="https://wa.me/918596871383" target="_blank">
+                <i class="fa-brands fa-whatsapp"></i>
+                WhatsApp
+            </a>
+
+
+        </div>
+
+        <div class="slide">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about_us') }}">About Us</a>
+            <a href="{{ url_for('international_patients') }}">International Patients</a>
+            <a href="{{ url_for('pay_online') }}">Pay Online</a>
+            <a href="{{ url_for('online_lab_reports') }}">Online Lab Reports</a>
+            <a href="{{ url_for('careers') }}">Careers</a>
+            <a href="{{ url_for('location') }}">Location</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+        </div>
+    </header>
+
+
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="Menu">
+            <h2>Menu</h2>
+        </div>
+
+
+        <a href="{{ url_for('dashboard') }}">
+            🏠 Dashboard
+        </a>
+
+        <a href="{{ url_for('patients') }}">
+            👨‍⚕️ Patients
+        </a>
+
+        <a href="{{ url_for('doctors') }}">
+            👨‍⚕️ Doctors
+        </a>
+
+        <a href="{{ url_for('appointments') }}">
+            📅 Appointments
+        </a>
+
+        <a href="{{ url_for('contact') }}">
+            📞 Contact
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+
+
+
+
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+</body>
+
+</html>

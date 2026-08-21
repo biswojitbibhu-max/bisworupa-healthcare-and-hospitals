@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h1>Doctors</h1>
+        <p>Manage hospital doctors</p>
+    </div>
+
+    <a class="btn" href="{{ url_for('add_doctor') }}">
+        + Add Doctor
+    </a>
+
+</div>
+
+<div class="table-container">
+
+<table>
+
+    <thead>
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>Phone</th>
+            <th>Email</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for doctor in doctors %}
+
+        <tr>
+
+            <td>{{ doctor.id }}</td>
+            <td>{{ doctor.name }}</td>
+            <td>{{ doctor.specialization }}</td>
+            <td>{{ doctor.phone }}</td>
+            <td>{{ doctor.email }}</td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="5" class="empty">
+                No doctors found.
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

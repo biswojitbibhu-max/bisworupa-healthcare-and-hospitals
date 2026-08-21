@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h1>Medicines</h1>
+        <p>Manage hospital medicines</p>
+    </div>
+
+    <a
+        class="btn"
+        href="{{ url_for('add_medicine') }}"
+    >
+        + Add Medicine
+    </a>
+
+</div>
+
+<div class="table-container">
+
+<table>
+
+    <thead>
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Price</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for medicine in medicines %}
+
+        <tr>
+
+            <td>{{ medicine.id }}</td>
+
+            <td>
+                {{ medicine.name }}
+            </td>
+
+            <td>
+                {{ medicine.category }}
+            </td>
+
+            <td>
+                {{ medicine.quantity }}
+            </td>
+
+            <td>
+                ₹{{ "%.2f"|format(medicine.price) }}
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+
+            <td colspan="5" class="empty">
+                No medicines found.
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

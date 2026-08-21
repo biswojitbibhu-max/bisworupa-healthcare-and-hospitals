@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h1>Appointments</h1>
+        <p>Manage patient appointments</p>
+    </div>
+
+    <a
+        class="btn"
+        href="{{ url_for('add_appointment') }}"
+    >
+        + New Appointment
+    </a>
+
+</div>
+
+<div class="table-container">
+
+<table>
+
+    <thead>
+
+        <tr>
+            <th>ID</th>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Specialization</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for appointment in appointments %}
+
+        <tr>
+
+            <td>{{ appointment.id }}</td>
+
+            <td>
+                {{ appointment.patient_name }}
+            </td>
+
+            <td>
+                {{ appointment.doctor_name }}
+            </td>
+
+            <td>
+                {{ appointment.specialization }}
+            </td>
+
+            <td>
+                {{ appointment.appointment_date }}
+            </td>
+
+            <td>
+                {{ appointment.appointment_time }}
+            </td>
+
+            <td>
+                <span class="status">
+                    {{ appointment.status }}
+                </span>
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="7" class="empty">
+                No appointments found.
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

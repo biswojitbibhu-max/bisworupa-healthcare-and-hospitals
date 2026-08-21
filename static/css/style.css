@@ -1,0 +1,2015 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #333;
+}
+
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.topbar {
+    position:fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 200px;
+
+    background: linear-gradient(135deg, #ffffff, #ffffff);
+
+    display: flex;
+    align-items: center;
+
+    z-index: 1000;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+
+    overflow: hidden;
+}
+
+
+/* Logo container */
+
+.logo {
+    position: relative;
+
+    width: 300px;
+    height: 200px;
+
+    display: flex;
+    align-items: center;
+
+    margin-left: 0;
+}
+
+
+/* First image */
+
+.img1 {
+    position: absolute;
+
+    left: 10px;
+    top: 0;
+
+    width: 400px;
+    height: 500px;
+    padding-bottom: 300px;
+    
+
+    object-fit: contain;
+
+    z-index: 2;
+}
+
+
+/* Second image */
+
+.img2 {
+    position:fixed;
+    top: 0;
+
+    width: 100%;
+    height: 150px;
+
+    object-fit:contain;
+
+    z-index: 1;
+
+    opacity: 0.95;
+    margin-left: 350px;
+}
+
+.img3{
+    position:fixed;
+    top: 0;
+
+    width: 400px;
+    height: 350px;
+
+    object-fit:fill;
+
+    z-index: 1;
+
+    opacity: 0.95;
+    margin-left: 500px;
+    padding-bottom: 170px;
+    
+    
+
+}
+
+.logo h3 {
+    position: absolute;
+    right: 30px;
+    top: 20px;
+
+    margin: 0;
+    padding: 0;
+
+    font-size: 22px;
+    font-weight: bold;
+    color: black;
+
+    z-index: 10;
+}
+.topbar-contact {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-direction: column;
+    margin-left:1350px;
+    margin-bottom: 30px;
+    height: 130px;
+
+}
+
+.topbar-contact a {
+    
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    text-decoration: none;
+    color: #0501fe;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.topbar-contact i {
+    font-size: 22px;
+}
+.topbar-contact a:hover {
+    color: #f50606;
+    transform: scale(1.05);
+}
+/*----------------------------------
+         SLIDE
+----------------------------------*/         
+.slide {
+    gap: 100px;
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 50px;
+
+    background-color: #c941d5;
+
+    z-index: 10000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: black;
+}
+.slide a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 40px;
+    min-width: 120px;
+
+    padding: 0 20px;
+
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 20px;
+
+    border-radius: 8px;
+
+    transition: all 0.3s ease;
+}
+
+.slide a:hover {
+    height: 40px;
+    min-width: 150px;
+
+    background: #fefefe;
+    color: #0077b6;
+}
+
+.slide a:active {
+    background: #0077b6;
+    color: white;
+}
+
+
+/* =========================================================
+   HOME PAGE
+   ========================================================= */
+
+/* HERO SECTION */
+.hero {
+    width: 100%;
+    min-height: 430px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 60px 20px;
+
+    background: linear-gradient(
+        rgba(0, 90, 120, 0.75),
+        rgba(6, 0, 170, 0.7)
+    );
+
+    color: white;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin: 0 0 20px;
+    font-weight: 700;
+}
+
+.hero p {
+    max-width: 750px;
+    font-size: 20px;
+    line-height: 1.7;
+    margin: 0 0 30px;
+}
+
+/* BUTTON */
+.button {
+    display: inline-block;
+
+    padding: 14px 30px;
+
+    background: white;
+    color: #007c91;
+
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 600;
+
+    border-radius: 6px;
+
+    transition: 0.3s ease;
+}
+
+.button:hover {
+    background: #007c91;
+    color: white;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   HOME CARDS
+   ========================================================= */
+
+.home-cards {
+    width: 1000px;
+    width: 1300px;
+
+    margin: 50px auto;
+    padding: 0 20px;
+
+    box-sizing: border-box;
+
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 100px;
+}
+
+
+/* CARD */
+.home-cards .card {
+    background: rgb(255, 255, 255);
+
+    padding: 35px 30px;
+
+    text-align: center;
+
+    border-radius: 10px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+
+    transition: 0.3s ease;
+}
+
+.home-cards .card:hover {
+    transform: translateY(-8px);
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ICON */
+.home-cards .card i {
+    font-size: 45px;
+    color: #008ca3;
+
+    margin-bottom: 20px;
+}
+
+
+/* CARD HEADING */
+.home-cards .card h2 {
+    font-size: 24px;
+    color: #173b4d;
+
+    margin: 10px 0 15px;
+}
+
+
+/* CARD PARAGRAPH */
+.home-cards .card p {
+    font-size: 16px;
+    line-height: 1.7;
+
+    color: #555;
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+
+    .home-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .hero {
+        min-height: 350px;
+        padding: 40px 15px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .button {
+        padding: 12px 22px;
+        font-size: 15px;
+    }
+
+    .home-cards {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+        margin: 35px auto;
+    }
+
+    .home-cards .card {
+        padding: 30px 20px;
+    }
+}
+
+
+/* =========================================================
+   ABOUT US PAGE
+   ========================================================= */
+
+.page-section {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 50px auto;
+    padding: 45px 50px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* MAIN HEADING */
+.page-section h1 {
+    text-align: center;
+
+    font-size: 42px;
+    color: #007c91;
+
+    margin: 0 0 30px;
+
+    font-weight: 700;
+}
+
+
+/* PARAGRAPHS */
+.page-section p {
+    font-size: 17px;
+    line-height: 1.8;
+
+    color: #555;
+
+    margin: 0 0 22px;
+
+    text-align: justify;
+}
+
+
+/* SUB HEADINGS */
+.page-section h2 {
+    font-size: 27px;
+
+    color: #173b4d;
+
+    margin-top: 35px;
+    margin-bottom: 12px;
+
+    padding-left: 15px;
+
+    border-left: 5px solid #008ca3;
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .page-section {
+        margin: 30px 15px;
+        padding: 30px 25px;
+    }
+
+    .page-section h1 {
+        font-size: 34px;
+    }
+
+    .page-section h2 {
+        font-size: 24px;
+    }
+
+    .page-section p {
+        font-size: 16px;
+        text-align: left;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .page-section {
+        margin: 20px 10px;
+        padding: 25px 20px;
+    }
+
+    .page-section h1 {
+        font-size: 30px;
+    }
+
+    .page-section h2 {
+        font-size: 22px;
+    }
+
+    .page-section p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+}
+
+/* =========================================================
+   INTERNATIONAL PATIENTS PAGE
+   ========================================================= */
+
+.page-section {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 50px auto;
+    padding: 45px 50px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* PAGE HEADING */
+.page-section h1 {
+    text-align: center;
+
+    font-size: 40px;
+
+    color: #007c91;
+
+    margin: 0 0 20px;
+}
+
+
+/* INTRODUCTION */
+.page-section > p {
+    text-align: center;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+
+    color: #555;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.page-section form {
+    width: 100%;
+}
+
+
+/* LABEL */
+.page-section form label {
+    display: block;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    color: #173b4d;
+
+    margin-top: 18px;
+    margin-bottom: 7px;
+}
+
+
+/* INPUT AND TEXTAREA */
+.page-section form input,
+.page-section form textarea {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 13px 15px;
+
+    border: 1px solid #d0d0d0;
+
+    border-radius: 6px;
+
+    background: #f9f9f9;
+
+    color: #333;
+
+    font-size: 16px;
+
+    font-family: Arial, sans-serif;
+
+    outline: none;
+
+    transition: 0.3s ease;
+}
+
+
+/* INPUT FOCUS */
+.page-section form input:focus,
+.page-section form textarea:focus {
+    border-color: #008ca3;
+
+    background: #ffffff;
+
+    box-shadow: 0 0 0 3px rgba(0, 140, 163, 0.10);
+}
+
+
+/* TEXTAREA */
+.page-section form textarea {
+    resize: vertical;
+
+    min-height: 120px;
+}
+
+
+/* =========================================================
+   SUBMIT BUTTON
+   ========================================================= */
+
+.page-section form button {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 28px;
+
+    padding: 14px 20px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #007c91;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+
+.page-section form button:hover {
+    background: #005f70;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .page-section {
+        margin: 30px 15px;
+
+        padding: 30px 25px;
+    }
+
+    .page-section h1 {
+        font-size: 32px;
+    }
+
+    .page-section > p {
+        font-size: 16px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .page-section {
+        margin: 20px 10px;
+
+        padding: 25px 18px;
+    }
+
+    .page-section h1 {
+        font-size: 28px;
+    }
+
+    .page-section form label {
+        font-size: 15px;
+    }
+
+    .page-section form input,
+    .page-section form textarea {
+        font-size: 15px;
+
+        padding: 12px;
+    }
+
+    .page-section form button {
+        font-size: 16px;
+    }
+}
+
+/* =========================================================
+   PAY ONLINE PAGE
+   ========================================================= */
+
+.page-section {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 50px auto;
+    padding: 45px 50px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* PAGE HEADING */
+.page-section h1 {
+    text-align: center;
+
+    font-size: 40px;
+
+    color: #007c91;
+
+    margin: 0 0 15px;
+}
+
+
+/* DESCRIPTION */
+.page-section > p {
+    text-align: center;
+
+    font-size: 17px;
+
+    color: #555;
+
+    line-height: 1.7;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================================================
+   PAYMENT FORM
+   ========================================================= */
+
+.page-section form {
+    width: 100%;
+}
+
+
+/* LABEL */
+.page-section form label {
+    display: block;
+
+    margin-top: 20px;
+    margin-bottom: 8px;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    color: #173b4d;
+}
+
+
+/* INPUT */
+.page-section form input {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 14px 15px;
+
+    border: 1px solid #d0d0d0;
+
+    border-radius: 6px;
+
+    background: #f9f9f9;
+
+    font-size: 16px;
+
+    color: #333;
+
+    outline: none;
+
+    transition: 0.3s ease;
+}
+
+
+/* INPUT FOCUS */
+.page-section form input:focus {
+    border-color: #008ca3;
+
+    background: #ffffff;
+
+    box-shadow: 0 0 0 3px rgba(0, 140, 163, 0.10);
+}
+
+
+/* =========================================================
+   PAYMENT BUTTON
+   ========================================================= */
+
+.page-section form button {
+    width: 100%;
+
+    margin-top: 30px;
+
+    padding: 14px 20px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #007c91;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+
+.page-section form button:hover {
+    background: #005f70;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .page-section {
+        margin: 30px 15px;
+
+        padding: 30px 25px;
+    }
+
+    .page-section h1 {
+        font-size: 32px;
+    }
+
+    .page-section > p {
+        font-size: 16px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .page-section {
+        margin: 20px 10px;
+
+        padding: 25px 18px;
+    }
+
+    .page-section h1 {
+        font-size: 28px;
+    }
+
+    .page-section form label {
+        font-size: 15px;
+    }
+
+    .page-section form input {
+        font-size: 15px;
+
+        padding: 12px;
+    }
+
+    .page-section form button {
+        font-size: 16px;
+    }
+}
+
+/* =========================================================
+   ONLINE LAB REPORTS PAGE
+   ========================================================= */
+
+.page-section {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 50px auto;
+    padding: 45px 50px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* PAGE HEADING */
+.page-section h1 {
+    text-align: center;
+
+    font-size: 40px;
+
+    color: #007c91;
+
+    margin: 0 0 15px;
+}
+
+
+/* DESCRIPTION */
+.page-section > p {
+    text-align: center;
+
+    font-size: 17px;
+
+    color: #555;
+
+    line-height: 1.7;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================================================
+   SEARCH FORM
+   ========================================================= */
+
+.page-section form {
+    width: 100%;
+}
+
+
+/* LABEL */
+.page-section form label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    color: #173b4d;
+}
+
+
+/* REPORT NUMBER INPUT */
+.page-section form input {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 14px 15px;
+
+    border: 1px solid #d0d0d0;
+
+    border-radius: 6px;
+
+    background: #f9f9f9;
+
+    color: #333;
+
+    font-size: 16px;
+
+    outline: none;
+
+    transition: 0.3s ease;
+}
+
+
+/* INPUT FOCUS */
+.page-section form input:focus {
+    border-color: #008ca3;
+
+    background: #ffffff;
+
+    box-shadow: 0 0 0 3px rgba(0, 140, 163, 0.10);
+}
+
+
+/* PLACEHOLDER */
+.page-section form input::placeholder {
+    color: #999;
+}
+
+
+/* =========================================================
+   SEARCH BUTTON
+   ========================================================= */
+
+.page-section form button {
+    width: 100%;
+
+    margin-top: 25px;
+
+    padding: 14px 20px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #007c91;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+
+.page-section form button:hover {
+    background: #005f70;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================================
+   REPORT RESULT
+   ========================================================= */
+
+.report-result {
+    margin-top: 40px;
+
+    padding: 30px;
+
+    background: #f5fbfc;
+
+    border: 1px solid #d5eef2;
+
+    border-radius: 10px;
+}
+
+
+/* RESULT HEADING */
+.report-result h2 {
+    margin: 0 0 20px;
+
+    font-size: 26px;
+
+    color: #007c91;
+}
+
+
+/* RESULT DETAILS */
+.report-result p {
+    margin: 12px 0;
+
+    font-size: 16px;
+
+    color: #444;
+
+    line-height: 1.6;
+}
+
+
+.report-result strong {
+    color: #173b4d;
+}
+
+
+/* VIEW REPORT BUTTON */
+.report-result .button {
+    display: inline-block;
+
+    margin-top: 15px;
+
+    padding: 12px 24px;
+
+    background: #007c91;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 6px;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    transition: 0.3s ease;
+}
+
+
+.report-result .button:hover {
+    background: #005f70;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .page-section {
+        margin: 30px 15px;
+
+        padding: 30px 25px;
+    }
+
+    .page-section h1 {
+        font-size: 32px;
+    }
+
+    .page-section > p {
+        font-size: 16px;
+    }
+
+    .report-result {
+        padding: 25px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .page-section {
+        margin: 20px 10px;
+
+        padding: 25px 18px;
+    }
+
+    .page-section h1 {
+        font-size: 28px;
+    }
+
+    .page-section form input {
+        font-size: 15px;
+
+        padding: 12px;
+    }
+
+    .page-section form button {
+        font-size: 16px;
+    }
+
+    .report-result {
+        padding: 20px;
+    }
+
+    .report-result h2 {
+        font-size: 22px;
+    }
+
+    .report-result p {
+        font-size: 15px;
+    }
+}
+
+/* =========================================================
+   CAREERS PAGE
+   ========================================================= */
+
+.page-section {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 50px auto;
+    padding: 45px 50px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* PAGE HEADING */
+.page-section h1 {
+    text-align: center;
+
+    font-size: 40px;
+
+    color: #007c91;
+
+    margin: 0 0 15px;
+}
+
+
+/* INTRODUCTION */
+.page-section > p {
+    text-align: center;
+
+    font-size: 17px;
+
+    color: #555;
+
+    line-height: 1.7;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================================================
+   JOB CARD
+   ========================================================= */
+
+.job-card {
+    margin-bottom: 25px;
+
+    padding: 30px;
+
+    background: #f8fcfd;
+
+    border: 1px solid #d9eef1;
+
+    border-left: 5px solid #008ca3;
+
+    border-radius: 10px;
+
+    transition: 0.3s ease;
+}
+
+
+.job-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+}
+
+
+/* JOB TITLE */
+.job-card h2 {
+    margin: 0 0 18px;
+
+    font-size: 25px;
+
+    color: #007c91;
+}
+
+
+/* JOB DETAILS */
+.job-card p {
+    margin: 10px 0;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    color: #555;
+}
+
+
+.job-card strong {
+    color: #173b4d;
+}
+
+
+/* =========================================================
+   APPLY BUTTON
+   ========================================================= */
+
+.job-card a {
+    display: inline-block;
+
+    margin-top: 15px;
+
+    padding: 12px 25px;
+
+    background: #007c91;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 6px;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    transition: 0.3s ease;
+}
+
+
+.job-card a:hover {
+    background: #005f70;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================================
+   NO VACANCY MESSAGE
+   ========================================================= */
+
+.page-section > p:last-child {
+    padding: 20px;
+
+    background: #f5f5f5;
+
+    border-radius: 8px;
+
+    color: #666;
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .page-section {
+        margin: 30px 15px;
+
+        padding: 30px 25px;
+    }
+
+    .page-section h1 {
+        font-size: 32px;
+    }
+
+    .page-section > p {
+        font-size: 16px;
+    }
+
+    .job-card {
+        padding: 25px;
+    }
+
+    .job-card h2 {
+        font-size: 22px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .page-section {
+        margin: 20px 10px;
+
+        padding: 25px 18px;
+    }
+
+    .page-section h1 {
+        font-size: 28px;
+    }
+
+    .job-card {
+        padding: 20px;
+    }
+
+    .job-card h2 {
+        font-size: 21px;
+    }
+
+    .job-card p {
+        font-size: 15px;
+    }
+
+    .job-card a {
+        width: 100%;
+
+        box-sizing: border-box;
+
+        text-align: center;
+    }
+}
+
+/* =========================================================
+   LOCATION PAGE
+   ========================================================= */
+
+.page-section {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 50px auto;
+    padding: 45px 50px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* PAGE HEADING */
+.page-section h1 {
+    text-align: center;
+
+    font-size: 40px;
+
+    color: #007c91;
+
+    margin: 0 0 15px;
+}
+
+
+/* INTRODUCTION */
+.page-section > p {
+    text-align: center;
+
+    font-size: 17px;
+
+    color: #555;
+
+    line-height: 1.7;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================================
+   LOCATION INFORMATION
+   ========================================================= */
+
+.location-info {
+    margin-bottom: 35px;
+
+    padding: 30px;
+
+    background: #f5fbfc;
+
+    border: 1px solid #d8eef1;
+
+    border-left: 5px solid #008ca3;
+
+    border-radius: 10px;
+}
+
+
+/* LOCATION NAME */
+.location-info h2 {
+    margin: 0 0 18px;
+
+    font-size: 26px;
+
+    color: #007c91;
+}
+
+
+/* LOCATION DETAILS */
+.location-info p {
+    margin: 12px 0;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    color: #555;
+}
+
+
+/* PHONE AND EMAIL LINKS */
+.location-info a {
+    color: #007c91;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+
+.location-info a:hover {
+    color: #005f70;
+
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   GOOGLE MAP
+   ========================================================= */
+
+.page-section iframe {
+    display: block;
+
+    width: 100%;
+
+    height: 400px;
+
+    border: 0;
+
+    border-radius: 10px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .page-section {
+        margin: 30px 15px;
+
+        padding: 30px 25px;
+    }
+
+    .page-section h1 {
+        font-size: 32px;
+    }
+
+    .page-section > p {
+        font-size: 16px;
+    }
+
+    .location-info {
+        padding: 25px;
+    }
+
+    .location-info h2 {
+        font-size: 23px;
+    }
+
+    .page-section iframe {
+        height: 350px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .page-section {
+        margin: 20px 10px;
+
+        padding: 25px 18px;
+    }
+
+    .page-section h1 {
+        font-size: 28px;
+    }
+
+    .location-info {
+        padding: 20px;
+    }
+
+    .location-info h2 {
+        font-size: 21px;
+    }
+
+    .location-info p {
+        font-size: 15px;
+    }
+
+    .page-section iframe {
+        height: 300px;
+    }
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    margin-top: 200px;
+    position: fixed;
+    left: 0;
+
+    width: 230px;
+    height: 600px;
+
+    background: #0116ff;
+
+    padding:0;
+    margin: 0;
+
+    box-shadow: 3px 0 10px rgba(0, 0, 0, 0.08);
+
+    overflow-y: auto;
+
+    z-index: 900;
+    font-weight: bold;
+    margin-top: 200px;
+    
+}
+
+
+
+
+/* MENU heading */
+
+.Menu h2 {
+    width: 230px;
+    height: 70px;
+    background-color: #12e2df;
+    font-size: 30px;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    margin:0;
+    top: 0;
+    left: 0;
+    right: 0;
+    box-shadow: black;
+
+
+    
+}
+
+
+
+/* Sidebar links */
+
+.sidebar a {
+    display: block;
+
+    text-decoration: none;
+
+    color: #ffffff;
+
+    font-size: 20px;
+
+    padding: 14px 15px;
+
+    margin-bottom: 30px;
+
+    border-radius: 8px;
+
+    transition: all 0.3s ease;
+}
+
+
+/* Hover */
+
+.sidebar a:hover {
+    background: #e6f7fb;
+
+    color: #0077b6;
+
+    padding-left: 22px;
+}
+
+
+/* Active-style effect */
+
+.sidebar a:active {
+    background: #0077b6;
+
+    color: white;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+.page-header{
+    height: 100px;
+    margin-top: 100px;
+    text-align: center;
+    background: transparent;
+}
+
+.down-view{
+    background: rgba(255, 255, 255, 0.85);
+    text-align: center;
+    border-radius: 10px;
+}
+ p{
+    font-size: 50px;
+}
+
+.main {
+    margin-left: 230px;
+    padding: 110px 30px 30px;
+    min-height: 100vh;
+
+    background-color: #7cd9f0;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =========================================
+   COMMON CARDS
+========================================= */
+.cards{
+    width: 500px;
+    height: 200px;
+    flex-direction: row;
+    display:flex;
+    justify-content:start;
+    gap: 200px;
+    align-items: center;
+    margin-left: 50px;
+    margin-right: 50px;
+}
+
+.card{
+    background: #ffffff;
+    width: 300px;
+    height: 200PX;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    font-size: 50px;
+
+    border-radius: 12px;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+.card:hover{
+    background-color: #ccf2e5;
+}
+
+.card-icon{
+    width: 100px;
+    height: 100px;
+    display: flex;
+
+
+}
+h3,p{
+    font-size: 20px;
+}
+.card1{
+    margin-left: 400px;
+    width:800px ;
+    height: 500px;
+    background-color: #eff0bb;
+    text-align: center;
+    justify-content: center;
+    border-radius: 20px;
+    margin-top: 50px;
+}
+.card-format{
+    padding-top: 150px;
+    font-weight: bold;
+    
+    
+}
+
+/* =========================================
+   BUTTON DESIGN
+========================================= */
+
+button,
+.btn {
+    display: inline-block;
+
+    border: none;
+
+    background: #0077b6;
+
+    color: white;
+
+    padding: 11px 20px;
+
+    border-radius: 7px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+
+button:hover,
+.btn:hover {
+    background: #005f8d;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 12px rgba(0, 119, 182, 0.25);
+}
+
+
+/* =========================================
+   HEADINGS
+========================================= */
+
+.main-content h1 {
+    color: #0077b6;
+
+    margin-bottom: 20px;
+
+    font-size: 30px;
+}
+
+.main-content h2 {
+    color: #333;
+
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   TABLE DESIGN
+========================================= */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: white;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+th {
+    background: #0077b6;
+
+    color: white;
+
+    padding: 14px;
+
+    text-align: left;
+}
+
+td {
+    padding: 13px;
+
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+    background: #f0faff;
+}
+
+
+/* =========================================
+   FORM DESIGN
+========================================= */
+
+input,
+select,
+textarea {
+    width: 100%;
+
+    padding: 12px;
+
+    margin-top: 6px;
+
+    margin-bottom: 15px;
+
+    border: 1px solid #d5dce3;
+
+    border-radius: 7px;
+
+    outline: none;
+
+    font-size: 15px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #0077b6;
+
+    box-shadow: 0 0 5px rgba(0, 119, 182, 0.2);
+}
+
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #b8dce8;
+
+    border-radius: 10px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .topbar {
+        height: 70px;
+    }
+
+    .logo {
+        height: 70px;
+        width: 240px;
+    }
+
+    .img1 {
+        width: 130px;
+        height: 55px;
+    }
+
+    .img2 {
+        width: 150px;
+        height: 70px;
+    }
+
+    .sidebar {
+        top: 70px;
+
+        width: 190px;
+
+        height: calc(100vh - 70px);
+    }
+
+    .main-content {
+        margin-left: 190px;
+
+        padding: 95px 20px 20px;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .sidebar {
+        width: 65px;
+
+        padding: 15px 5px;
+    }
+
+    .sidebar h2 {
+        display: none;
+    }
+
+    .sidebar a {
+        font-size: 0;
+
+        text-align: center;
+
+        padding: 15px 5px;
+    }
+
+    .sidebar a::first-letter {
+        font-size: 22px;
+    }
+
+    .main-content {
+        margin-left: 65px;
+
+        padding: 90px 15px 15px;
+    }
+
+    .img1 {
+        left: 5px;
+
+        width: 120px;
+    }
+
+    .img2 {
+        display: none;
+    }
+}

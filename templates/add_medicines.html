@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h1>Add Medicine</h1>
+
+    <form method="POST">
+
+        <label>Medicine Name</label>
+
+        <input
+            type="text"
+            name="name"
+            required
+        >
+
+        <label>Category</label>
+
+        <input
+            type="text"
+            name="category"
+            placeholder="e.g. Antibiotic"
+        >
+
+        <label>Quantity</label>
+
+        <input
+            type="number"
+            name="quantity"
+            min="0"
+            required
+        >
+
+        <label>Price</label>
+
+        <input
+            type="number"
+            name="price"
+            step="0.01"
+            min="0"
+            required
+        >
+
+        <button class="btn" type="submit">
+            Save Medicine
+        </button>
+
+        <a
+            class="cancel-btn"
+            href="{{ url_for('medicines') }}"
+        >
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

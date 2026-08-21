@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Bisworupa Healthcare{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <h1>Welcome to Bisworupa Healthcare</h1>
+
+    <p>
+        Quality healthcare with compassion, advanced technology
+        and experienced medical professionals.
+    </p>
+
+    <a href="{{ url_for('international_patients') }}"
+       class="button">
+        Get Healthcare Support
+    </a>
+
+</section>
+
+
+<section class="home-cards">
+
+    <div class="card">
+        <i class="fa-solid fa-user-doctor"></i>
+        <h2>Expert Doctors</h2>
+        <p>
+            Experienced doctors and healthcare professionals
+            dedicated to patient care.
+        </p>
+    </div>
+
+
+    <div class="card">
+        <i class="fa-solid fa-hospital"></i>
+        <h2>Quality Healthcare</h2>
+        <p>
+            Modern healthcare facilities designed for
+            safe and comfortable treatment.
+        </p>
+    </div>
+
+
+    <div class="card">
+        <i class="fa-solid fa-calendar-check"></i>
+        <h2>Appointments</h2>
+        <p>
+            Book appointments easily and get the care
+            you need.
+        </p>
+    </div>
+
+</section>
+
+{% endblock %}

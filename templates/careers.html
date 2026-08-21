@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Careers - Bisworupa Healthcare{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <h1>Careers</h1>
+
+    <p>
+        Join our healthcare team and build your career
+        with Bisworupa Healthcare.
+    </p>
+
+
+    {% if jobs %}
+
+        {% for job in jobs %}
+
+        <div class="job-card">
+
+            <h2>
+                {{ job["job_title"] }}
+            </h2>
+
+            <p>
+                <strong>Department:</strong>
+                {{ job["department"] }}
+            </p>
+
+            <p>
+                {{ job["description"] }}
+            </p>
+
+            <p>
+                <strong>Salary:</strong>
+                {{ job["salary"] }}
+            </p>
+
+            <a href="mailto:biswojitbibhu@gmail.com?subject=Job Application - {{ job['job_title'] }}">
+                Apply Now
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>
+            No current vacancies are available.
+        </p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

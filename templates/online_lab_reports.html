@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Online Lab Reports - Bisworupa Healthcare{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <h1>Online Lab Reports</h1>
+
+    <p>
+        Enter your report number to check your laboratory report.
+    </p>
+
+
+    <form method="POST">
+
+        <label>Report Number</label>
+
+        <input type="text"
+               name="report_number"
+               placeholder="Enter report number"
+               required>
+
+
+        <button type="submit">
+            Search Report
+        </button>
+
+    </form>
+
+
+    {% if report %}
+
+    <div class="report-result">
+
+        <h2>Report Found</h2>
+
+        <p>
+            <strong>Patient:</strong>
+            {{ report["patient_name"] }}
+        </p>
+
+        <p>
+            <strong>Report Number:</strong>
+            {{ report["report_number"] }}
+        </p>
+
+        {% if report["report_file"] %}
+
+        <a href="{{ url_for('static',
+                   filename='reports/' + report['report_file']) }}"
+           target="_blank"
+           class="button">
+            View Report
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h1>New Appointment</h1>
+
+    <form method="POST">
+
+        <label>Patient</label>
+
+        <select name="patient_id" required>
+
+            <option value="">
+                Select Patient
+            </option>
+
+            {% for patient in patients %}
+
+            <option value="{{ patient.id }}">
+                {{ patient.name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>Doctor</label>
+
+        <select name="doctor_id" required>
+
+            <option value="">
+                Select Doctor
+            </option>
+
+            {% for doctor in doctors %}
+
+            <option value="{{ doctor.id }}">
+                Dr. {{ doctor.name }}
+                - {{ doctor.specialization }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>Appointment Date</label>
+
+        <input
+            type="date"
+            name="appointment_date"
+            required
+        >
+
+        <label>Appointment Time</label>
+
+        <input
+            type="time"
+            name="appointment_time"
+            required
+        >
+
+        <button class="btn" type="submit">
+            Create Appointment
+        </button>
+
+        <a
+            class="cancel-btn"
+            href="{{ url_for('appointments') }}"
+        >
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}
