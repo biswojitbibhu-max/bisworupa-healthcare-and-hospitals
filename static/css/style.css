@@ -1,52 +1,57 @@
+/* =========================================================
+   GLOBAL
+========================================================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
 body {
+    width: 100%;
+    min-height: 100vh;
     font-family: Arial, Helvetica, sans-serif;
     background: #f4f7fb;
     color: #333;
+    overflow-x: hidden;
 }
 
 
-/* =========================================
+/* =========================================================
    TOPBAR
-========================================= */
+========================================================= */
 
 .topbar {
-    position:fixed;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 200px;
-
-    background: linear-gradient(135deg, #ffffff, #ffffff);
-
+    background: #ffffff;
     display: flex;
     align-items: center;
-
     z-index: 1000;
-
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
-
     overflow: hidden;
 }
 
 
-/* Logo container */
+/* Logo */
 
 .logo {
     position: relative;
-
     width: 300px;
     height: 200px;
-
+    min-width: 300px;
     display: flex;
     align-items: center;
-
-    margin-left: 0;
 }
 
 
@@ -54,17 +59,11 @@ body {
 
 .img1 {
     position: absolute;
-
     left: 10px;
     top: 0;
-
     width: 400px;
-    height: 500px;
-    padding-bottom: 300px;
-    
-
+    height: 200px;
     object-fit: contain;
-
     z-index: 2;
 }
 
@@ -72,109 +71,109 @@ body {
 /* Second image */
 
 .img2 {
-    position:fixed;
+    position: absolute;
     top: 0;
-
-    width: 100%;
-    height: 150px;
-
-    object-fit:contain;
-
+    left: 1000px;
+    width:200;
+    height: 170px;
+    object-fit: contain;
     z-index: 1;
-
     opacity: 0.95;
-    margin-left: 350px;
 }
 
-.img3{
-    position:fixed;
-    top: 0;
 
+/* Third image */
+
+.img3 {
+    position: absolute;
+    top: 0;
+    left: 500px;
     width: 400px;
-    height: 350px;
-
-    object-fit:fill;
-
+    height: 180px;
+    object-fit: contain;
     z-index: 1;
-
     opacity: 0.95;
-    margin-left: 500px;
-    padding-bottom: 170px;
-    
-    
-
 }
+
+
+/* Logo heading */
 
 .logo h3 {
     position: absolute;
     right: 30px;
     top: 20px;
-
     margin: 0;
     padding: 0;
-
     font-size: 22px;
     font-weight: bold;
     color: black;
-
     z-index: 10;
 }
-.topbar-contact {
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    flex-direction: column;
-    margin-left:1350px;
-    margin-bottom: 30px;
-    height: 130px;
 
+
+/* =========================================================
+   TOPBAR CONTACT
+========================================================= */
+
+.topbar-contact {
+    margin-left: auto;
+    margin-right: 25px;
+    height: auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 15px;
+    flex-direction: column;
+    z-index: 20;
 }
 
 .topbar-contact a {
-    
     display: flex;
     align-items: center;
     gap: 8px;
-
     text-decoration: none;
     color: #0501fe;
-
     font-size: 17px;
     font-weight: 600;
-
     transition: 0.3s;
+    white-space: nowrap;
 }
 
 .topbar-contact i {
     font-size: 22px;
 }
+
 .topbar-contact a:hover {
     color: #f50606;
     transform: scale(1.05);
 }
-/*----------------------------------
-         SLIDE
-----------------------------------*/         
-.slide {
-    gap: 100px;
-    position: absolute;
 
+
+/* =========================================================
+   SLIDE / NAVIGATION
+========================================================= */
+
+.slide {
+    position: absolute;
     left: 0;
     bottom: 0;
-
     width: 100%;
     height: 50px;
-
     background-color: #c941d5;
-
     z-index: 10000;
 
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: black;
+
+    gap: clamp(10px, 5vw, 100px);
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+
+    overflow-x: auto;
+    overflow-y: hidden;
 }
+
 .slide a {
     display: flex;
     align-items: center;
@@ -187,17 +186,19 @@ body {
 
     text-decoration: none;
     color: #ffffff;
-    font-size: 20px;
 
+    font-size: 20px;
     border-radius: 8px;
 
     transition: all 0.3s ease;
+
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .slide a:hover {
     height: 40px;
     min-width: 150px;
-
     background: #fefefe;
     color: #0077b6;
 }
@@ -209,14 +210,12 @@ body {
 
 
 /* =========================================================
-   HOME PAGE
-   ========================================================= */
+   HERO
+========================================================= */
 
-/* HERO SECTION */
 .hero {
     width: 100%;
     min-height: 430px;
-    box-sizing: border-box;
 
     display: flex;
     flex-direction: column;
@@ -224,6 +223,7 @@ body {
     align-items: center;
 
     text-align: center;
+
     padding: 60px 20px;
 
     background: linear-gradient(
@@ -235,19 +235,24 @@ body {
 }
 
 .hero h1 {
-    font-size: 48px;
+    font-size: clamp(30px, 5vw, 48px);
     margin: 0 0 20px;
     font-weight: 700;
 }
 
 .hero p {
+    width: 100%;
     max-width: 750px;
-    font-size: 20px;
+
+    font-size: clamp(16px, 2vw, 20px);
     line-height: 1.7;
+
     margin: 0 0 30px;
 }
 
+
 /* BUTTON */
+
 .button {
     display: inline-block;
 
@@ -257,6 +262,7 @@ body {
     color: #007c91;
 
     text-decoration: none;
+
     font-size: 17px;
     font-weight: 600;
 
@@ -274,26 +280,26 @@ body {
 
 /* =========================================================
    HOME CARDS
-   ========================================================= */
+========================================================= */
 
 .home-cards {
-    width: 1000px;
-    width: 1300px;
+    width: min(100% - 40px, 1300px);
 
     margin: 50px auto;
-    padding: 0 20px;
 
-    box-sizing: border-box;
+    padding: 0;
 
-    display:grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 100px;
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: clamp(20px, 5vw, 100px);
 }
 
-
-/* CARD */
 .home-cards .card {
-    background: rgb(255, 255, 255);
+    width: 100%;
+
+    background: white;
 
     padding: 35px 30px;
 
@@ -309,31 +315,29 @@ body {
 .home-cards .card:hover {
     transform: translateY(-8px);
 
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
-
-/* ICON */
 .home-cards .card i {
     font-size: 45px;
+
     color: #008ca3;
 
     margin-bottom: 20px;
 }
 
-
-/* CARD HEADING */
 .home-cards .card h2 {
     font-size: 24px;
+
     color: #173b4d;
 
     margin: 10px 0 15px;
 }
 
-
-/* CARD PARAGRAPH */
 .home-cards .card p {
     font-size: 16px;
+
     line-height: 1.7;
 
     color: #555;
@@ -343,69 +347,15 @@ body {
 
 
 /* =========================================================
-   MOBILE RESPONSIVE
-   ========================================================= */
-
-@media (max-width: 900px) {
-
-    .hero h1 {
-        font-size: 38px;
-    }
-
-    .hero p {
-        font-size: 18px;
-    }
-
-    .home-cards {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-
-@media (max-width: 600px) {
-
-    .hero {
-        min-height: 350px;
-        padding: 40px 15px;
-    }
-
-    .hero h1 {
-        font-size: 30px;
-    }
-
-    .hero p {
-        font-size: 16px;
-    }
-
-    .button {
-        padding: 12px 22px;
-        font-size: 15px;
-    }
-
-    .home-cards {
-        grid-template-columns: 1fr;
-        padding: 0 15px;
-        margin: 35px auto;
-    }
-
-    .home-cards .card {
-        padding: 30px 20px;
-    }
-}
-
-
-/* =========================================================
-   ABOUT US PAGE
-   ========================================================= */
+   COMMON PAGE SECTION
+========================================================= */
 
 .page-section {
-    width: 100%;
-    max-width: 1100px;
+    width: min(100% - 30px, 1100px);
 
     margin: 50px auto;
-    padding: 45px 50px;
 
-    box-sizing: border-box;
+    padding: 45px 50px;
 
     background: #ffffff;
 
@@ -414,12 +364,11 @@ body {
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
 }
 
-
-/* MAIN HEADING */
 .page-section h1 {
     text-align: center;
 
-    font-size: 42px;
+    font-size: clamp(28px, 4vw, 42px);
+
     color: #007c91;
 
     margin: 0 0 30px;
@@ -427,10 +376,9 @@ body {
     font-weight: 700;
 }
 
-
-/* PARAGRAPHS */
 .page-section p {
     font-size: 17px;
+
     line-height: 1.8;
 
     color: #555;
@@ -440,14 +388,13 @@ body {
     text-align: justify;
 }
 
-
-/* SUB HEADINGS */
 .page-section h2 {
     font-size: 27px;
 
     color: #173b4d;
 
     margin-top: 35px;
+
     margin-bottom: 12px;
 
     padding-left: 15px;
@@ -457,128 +404,31 @@ body {
 
 
 /* =========================================================
-   RESPONSIVE DESIGN
-   ========================================================= */
-
-@media (max-width: 768px) {
-
-    .page-section {
-        margin: 30px 15px;
-        padding: 30px 25px;
-    }
-
-    .page-section h1 {
-        font-size: 34px;
-    }
-
-    .page-section h2 {
-        font-size: 24px;
-    }
-
-    .page-section p {
-        font-size: 16px;
-        text-align: left;
-    }
-}
-
-
-@media (max-width: 480px) {
-
-    .page-section {
-        margin: 20px 10px;
-        padding: 25px 20px;
-    }
-
-    .page-section h1 {
-        font-size: 30px;
-    }
-
-    .page-section h2 {
-        font-size: 22px;
-    }
-
-    .page-section p {
-        font-size: 15px;
-        line-height: 1.7;
-    }
-}
-
-/* =========================================================
-   INTERNATIONAL PATIENTS PAGE
-   ========================================================= */
-
-.page-section {
-    width: 100%;
-    max-width: 900px;
-
-    margin: 50px auto;
-    padding: 45px 50px;
-
-    box-sizing: border-box;
-
-    background: #ffffff;
-
-    border-radius: 12px;
-
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-}
-
-
-/* PAGE HEADING */
-.page-section h1 {
-    text-align: center;
-
-    font-size: 40px;
-
-    color: #007c91;
-
-    margin: 0 0 20px;
-}
-
-
-/* INTRODUCTION */
-.page-section > p {
-    text-align: center;
-
-    font-size: 17px;
-
-    line-height: 1.7;
-
-    color: #555;
-
-    margin-bottom: 35px;
-}
-
-
-/* =========================================================
-   FORM
-   ========================================================= */
+   FORMS
+========================================================= */
 
 .page-section form {
     width: 100%;
 }
 
-
-/* LABEL */
 .page-section form label {
     display: block;
 
     font-size: 16px;
+
     font-weight: 600;
 
     color: #173b4d;
 
     margin-top: 18px;
+
     margin-bottom: 7px;
 }
 
-
-/* INPUT AND TEXTAREA */
 .page-section form input,
-.page-section form textarea {
+.page-section form textarea,
+.page-section form select {
     width: 100%;
-
-    box-sizing: border-box;
 
     padding: 13px 15px;
 
@@ -599,29 +449,22 @@ body {
     transition: 0.3s ease;
 }
 
-
-/* INPUT FOCUS */
 .page-section form input:focus,
-.page-section form textarea:focus {
+.page-section form textarea:focus,
+.page-section form select:focus {
     border-color: #008ca3;
 
     background: #ffffff;
 
-    box-shadow: 0 0 0 3px rgba(0, 140, 163, 0.10);
+    box-shadow:
+        0 0 0 3px rgba(0, 140, 163, 0.10);
 }
 
-
-/* TEXTAREA */
 .page-section form textarea {
     resize: vertical;
 
     min-height: 120px;
 }
-
-
-/* =========================================================
-   SUBMIT BUTTON
-   ========================================================= */
 
 .page-section form button {
     display: block;
@@ -649,409 +492,19 @@ body {
     transition: 0.3s ease;
 }
 
-
 .page-section form button:hover {
     background: #005f70;
 
     transform: translateY(-2px);
 
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
-}
-
-
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
-
-@media (max-width: 768px) {
-
-    .page-section {
-        margin: 30px 15px;
-
-        padding: 30px 25px;
-    }
-
-    .page-section h1 {
-        font-size: 32px;
-    }
-
-    .page-section > p {
-        font-size: 16px;
-    }
-}
-
-
-@media (max-width: 480px) {
-
-    .page-section {
-        margin: 20px 10px;
-
-        padding: 25px 18px;
-    }
-
-    .page-section h1 {
-        font-size: 28px;
-    }
-
-    .page-section form label {
-        font-size: 15px;
-    }
-
-    .page-section form input,
-    .page-section form textarea {
-        font-size: 15px;
-
-        padding: 12px;
-    }
-
-    .page-section form button {
-        font-size: 16px;
-    }
-}
-
-/* =========================================================
-   PAY ONLINE PAGE
-   ========================================================= */
-
-.page-section {
-    width: 100%;
-    max-width: 850px;
-
-    margin: 50px auto;
-    padding: 45px 50px;
-
-    box-sizing: border-box;
-
-    background: #ffffff;
-
-    border-radius: 12px;
-
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-}
-
-
-/* PAGE HEADING */
-.page-section h1 {
-    text-align: center;
-
-    font-size: 40px;
-
-    color: #007c91;
-
-    margin: 0 0 15px;
-}
-
-
-/* DESCRIPTION */
-.page-section > p {
-    text-align: center;
-
-    font-size: 17px;
-
-    color: #555;
-
-    line-height: 1.7;
-
-    margin-bottom: 35px;
-}
-
-
-/* =========================================================
-   PAYMENT FORM
-   ========================================================= */
-
-.page-section form {
-    width: 100%;
-}
-
-
-/* LABEL */
-.page-section form label {
-    display: block;
-
-    margin-top: 20px;
-    margin-bottom: 8px;
-
-    font-size: 16px;
-
-    font-weight: 600;
-
-    color: #173b4d;
-}
-
-
-/* INPUT */
-.page-section form input {
-    width: 100%;
-
-    box-sizing: border-box;
-
-    padding: 14px 15px;
-
-    border: 1px solid #d0d0d0;
-
-    border-radius: 6px;
-
-    background: #f9f9f9;
-
-    font-size: 16px;
-
-    color: #333;
-
-    outline: none;
-
-    transition: 0.3s ease;
-}
-
-
-/* INPUT FOCUS */
-.page-section form input:focus {
-    border-color: #008ca3;
-
-    background: #ffffff;
-
-    box-shadow: 0 0 0 3px rgba(0, 140, 163, 0.10);
-}
-
-
-/* =========================================================
-   PAYMENT BUTTON
-   ========================================================= */
-
-.page-section form button {
-    width: 100%;
-
-    margin-top: 30px;
-
-    padding: 14px 20px;
-
-    border: none;
-
-    border-radius: 6px;
-
-    background: #007c91;
-
-    color: white;
-
-    font-size: 17px;
-
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition: 0.3s ease;
-}
-
-
-.page-section form button:hover {
-    background: #005f70;
-
-    transform: translateY(-2px);
-
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
-}
-
-
-/* =========================================================
-   RESPONSIVE DESIGN
-   ========================================================= */
-
-@media (max-width: 768px) {
-
-    .page-section {
-        margin: 30px 15px;
-
-        padding: 30px 25px;
-    }
-
-    .page-section h1 {
-        font-size: 32px;
-    }
-
-    .page-section > p {
-        font-size: 16px;
-    }
-}
-
-
-@media (max-width: 480px) {
-
-    .page-section {
-        margin: 20px 10px;
-
-        padding: 25px 18px;
-    }
-
-    .page-section h1 {
-        font-size: 28px;
-    }
-
-    .page-section form label {
-        font-size: 15px;
-    }
-
-    .page-section form input {
-        font-size: 15px;
-
-        padding: 12px;
-    }
-
-    .page-section form button {
-        font-size: 16px;
-    }
-}
-
-/* =========================================================
-   ONLINE LAB REPORTS PAGE
-   ========================================================= */
-
-.page-section {
-    width: 100%;
-    max-width: 850px;
-
-    margin: 50px auto;
-    padding: 45px 50px;
-
-    box-sizing: border-box;
-
-    background: #ffffff;
-
-    border-radius: 12px;
-
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-}
-
-
-/* PAGE HEADING */
-.page-section h1 {
-    text-align: center;
-
-    font-size: 40px;
-
-    color: #007c91;
-
-    margin: 0 0 15px;
-}
-
-
-/* DESCRIPTION */
-.page-section > p {
-    text-align: center;
-
-    font-size: 17px;
-
-    color: #555;
-
-    line-height: 1.7;
-
-    margin-bottom: 35px;
-}
-
-
-/* =========================================================
-   SEARCH FORM
-   ========================================================= */
-
-.page-section form {
-    width: 100%;
-}
-
-
-/* LABEL */
-.page-section form label {
-    display: block;
-
-    margin-bottom: 8px;
-
-    font-size: 16px;
-
-    font-weight: 600;
-
-    color: #173b4d;
-}
-
-
-/* REPORT NUMBER INPUT */
-.page-section form input {
-    width: 100%;
-
-    box-sizing: border-box;
-
-    padding: 14px 15px;
-
-    border: 1px solid #d0d0d0;
-
-    border-radius: 6px;
-
-    background: #f9f9f9;
-
-    color: #333;
-
-    font-size: 16px;
-
-    outline: none;
-
-    transition: 0.3s ease;
-}
-
-
-/* INPUT FOCUS */
-.page-section form input:focus {
-    border-color: #008ca3;
-
-    background: #ffffff;
-
-    box-shadow: 0 0 0 3px rgba(0, 140, 163, 0.10);
-}
-
-
-/* PLACEHOLDER */
-.page-section form input::placeholder {
-    color: #999;
-}
-
-
-/* =========================================================
-   SEARCH BUTTON
-   ========================================================= */
-
-.page-section form button {
-    width: 100%;
-
-    margin-top: 25px;
-
-    padding: 14px 20px;
-
-    border: none;
-
-    border-radius: 6px;
-
-    background: #007c91;
-
-    color: white;
-
-    font-size: 17px;
-
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition: 0.3s ease;
-}
-
-
-.page-section form button:hover {
-    background: #005f70;
-
-    transform: translateY(-2px);
-
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.15);
 }
 
 
 /* =========================================================
    REPORT RESULT
-   ========================================================= */
+========================================================= */
 
 .report-result {
     margin-top: 40px;
@@ -1065,8 +518,6 @@ body {
     border-radius: 10px;
 }
 
-
-/* RESULT HEADING */
 .report-result h2 {
     margin: 0 0 20px;
 
@@ -1075,8 +526,6 @@ body {
     color: #007c91;
 }
 
-
-/* RESULT DETAILS */
 .report-result p {
     margin: 12px 0;
 
@@ -1087,13 +536,10 @@ body {
     line-height: 1.6;
 }
 
-
 .report-result strong {
     color: #173b4d;
 }
 
-
-/* VIEW REPORT BUTTON */
 .report-result .button {
     display: inline-block;
 
@@ -1112,131 +558,12 @@ body {
     font-size: 16px;
 
     font-weight: 600;
-
-    transition: 0.3s ease;
-}
-
-
-.report-result .button:hover {
-    background: #005f70;
-
-    transform: translateY(-2px);
-
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
 }
 
 
 /* =========================================================
-   RESPONSIVE DESIGN
-   ========================================================= */
-
-@media (max-width: 768px) {
-
-    .page-section {
-        margin: 30px 15px;
-
-        padding: 30px 25px;
-    }
-
-    .page-section h1 {
-        font-size: 32px;
-    }
-
-    .page-section > p {
-        font-size: 16px;
-    }
-
-    .report-result {
-        padding: 25px;
-    }
-}
-
-
-@media (max-width: 480px) {
-
-    .page-section {
-        margin: 20px 10px;
-
-        padding: 25px 18px;
-    }
-
-    .page-section h1 {
-        font-size: 28px;
-    }
-
-    .page-section form input {
-        font-size: 15px;
-
-        padding: 12px;
-    }
-
-    .page-section form button {
-        font-size: 16px;
-    }
-
-    .report-result {
-        padding: 20px;
-    }
-
-    .report-result h2 {
-        font-size: 22px;
-    }
-
-    .report-result p {
-        font-size: 15px;
-    }
-}
-
-/* =========================================================
-   CAREERS PAGE
-   ========================================================= */
-
-.page-section {
-    width: 100%;
-    max-width: 1000px;
-
-    margin: 50px auto;
-    padding: 45px 50px;
-
-    box-sizing: border-box;
-
-    background: #ffffff;
-
-    border-radius: 12px;
-
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-}
-
-
-/* PAGE HEADING */
-.page-section h1 {
-    text-align: center;
-
-    font-size: 40px;
-
-    color: #007c91;
-
-    margin: 0 0 15px;
-}
-
-
-/* INTRODUCTION */
-.page-section > p {
-    text-align: center;
-
-    font-size: 17px;
-
-    color: #555;
-
-    line-height: 1.7;
-
-    margin-bottom: 35px;
-}
-
-
-/* =========================================================
-   JOB CARD
-   ========================================================= */
+   CAREERS
+========================================================= */
 
 .job-card {
     margin-bottom: 25px;
@@ -1254,15 +581,13 @@ body {
     transition: 0.3s ease;
 }
 
-
 .job-card:hover {
     transform: translateY(-4px);
 
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.10);
 }
 
-
-/* JOB TITLE */
 .job-card h2 {
     margin: 0 0 18px;
 
@@ -1271,8 +596,6 @@ body {
     color: #007c91;
 }
 
-
-/* JOB DETAILS */
 .job-card p {
     margin: 10px 0;
 
@@ -1283,15 +606,9 @@ body {
     color: #555;
 }
 
-
 .job-card strong {
     color: #173b4d;
 }
-
-
-/* =========================================================
-   APPLY BUTTON
-   ========================================================= */
 
 .job-card a {
     display: inline-block;
@@ -1311,148 +628,12 @@ body {
     font-size: 16px;
 
     font-weight: 600;
-
-    transition: 0.3s ease;
-}
-
-
-.job-card a:hover {
-    background: #005f70;
-
-    transform: translateY(-2px);
-
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
 }
 
 
 /* =========================================================
-   NO VACANCY MESSAGE
-   ========================================================= */
-
-.page-section > p:last-child {
-    padding: 20px;
-
-    background: #f5f5f5;
-
-    border-radius: 8px;
-
-    color: #666;
-}
-
-
-/* =========================================================
-   RESPONSIVE DESIGN
-   ========================================================= */
-
-@media (max-width: 768px) {
-
-    .page-section {
-        margin: 30px 15px;
-
-        padding: 30px 25px;
-    }
-
-    .page-section h1 {
-        font-size: 32px;
-    }
-
-    .page-section > p {
-        font-size: 16px;
-    }
-
-    .job-card {
-        padding: 25px;
-    }
-
-    .job-card h2 {
-        font-size: 22px;
-    }
-}
-
-
-@media (max-width: 480px) {
-
-    .page-section {
-        margin: 20px 10px;
-
-        padding: 25px 18px;
-    }
-
-    .page-section h1 {
-        font-size: 28px;
-    }
-
-    .job-card {
-        padding: 20px;
-    }
-
-    .job-card h2 {
-        font-size: 21px;
-    }
-
-    .job-card p {
-        font-size: 15px;
-    }
-
-    .job-card a {
-        width: 100%;
-
-        box-sizing: border-box;
-
-        text-align: center;
-    }
-}
-
-/* =========================================================
-   LOCATION PAGE
-   ========================================================= */
-
-.page-section {
-    width: 100%;
-    max-width: 1000px;
-
-    margin: 50px auto;
-    padding: 45px 50px;
-
-    box-sizing: border-box;
-
-    background: #ffffff;
-
-    border-radius: 12px;
-
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-}
-
-
-/* PAGE HEADING */
-.page-section h1 {
-    text-align: center;
-
-    font-size: 40px;
-
-    color: #007c91;
-
-    margin: 0 0 15px;
-}
-
-
-/* INTRODUCTION */
-.page-section > p {
-    text-align: center;
-
-    font-size: 17px;
-
-    color: #555;
-
-    line-height: 1.7;
-
-    margin-bottom: 30px;
-}
-
-
-/* =========================================================
-   LOCATION INFORMATION
-   ========================================================= */
+   LOCATION
+========================================================= */
 
 .location-info {
     margin-bottom: 35px;
@@ -1468,8 +649,6 @@ body {
     border-radius: 10px;
 }
 
-
-/* LOCATION NAME */
 .location-info h2 {
     margin: 0 0 18px;
 
@@ -1478,8 +657,6 @@ body {
     color: #007c91;
 }
 
-
-/* LOCATION DETAILS */
 .location-info p {
     margin: 12px 0;
 
@@ -1490,18 +667,13 @@ body {
     color: #555;
 }
 
-
-/* PHONE AND EMAIL LINKS */
 .location-info a {
     color: #007c91;
 
     font-weight: 600;
 
     text-decoration: none;
-
-    transition: 0.3s ease;
 }
-
 
 .location-info a:hover {
     color: #005f70;
@@ -1510,9 +682,7 @@ body {
 }
 
 
-/* =========================================================
-   GOOGLE MAP
-   ========================================================= */
+/* GOOGLE MAP */
 
 .page-section iframe {
     display: block;
@@ -1525,128 +695,65 @@ body {
 
     border-radius: 10px;
 
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.10);
 }
 
 
 /* =========================================================
-   RESPONSIVE DESIGN
-   ========================================================= */
-
-@media (max-width: 768px) {
-
-    .page-section {
-        margin: 30px 15px;
-
-        padding: 30px 25px;
-    }
-
-    .page-section h1 {
-        font-size: 32px;
-    }
-
-    .page-section > p {
-        font-size: 16px;
-    }
-
-    .location-info {
-        padding: 25px;
-    }
-
-    .location-info h2 {
-        font-size: 23px;
-    }
-
-    .page-section iframe {
-        height: 350px;
-    }
-}
-
-
-@media (max-width: 480px) {
-
-    .page-section {
-        margin: 20px 10px;
-
-        padding: 25px 18px;
-    }
-
-    .page-section h1 {
-        font-size: 28px;
-    }
-
-    .location-info {
-        padding: 20px;
-    }
-
-    .location-info h2 {
-        font-size: 21px;
-    }
-
-    .location-info p {
-        font-size: 15px;
-    }
-
-    .page-section iframe {
-        height: 300px;
-    }
-}
-
-
-/* =========================================
    SIDEBAR
-========================================= */
+========================================================= */
 
 .sidebar {
-    margin-top: 200px;
     position: fixed;
+
+    top: 200px;
     left: 0;
 
     width: 230px;
-    height: 600px;
+
+    height: calc(100vh - 200px);
 
     background: #0116ff;
 
-    padding:0;
+    padding: 0;
+
     margin: 0;
 
-    box-shadow: 3px 0 10px rgba(0, 0, 0, 0.08);
+    box-shadow:
+        3px 0 10px rgba(0, 0, 0, 0.08);
 
     overflow-y: auto;
 
     z-index: 900;
+
     font-weight: bold;
-    margin-top: 200px;
-    
 }
 
 
-
-
-/* MENU heading */
+/* MENU */
 
 .Menu h2 {
-    width: 230px;
+    width: 100%;
+
     height: 70px;
+
     background-color: #12e2df;
+
     font-size: 30px;
+
     color: #ffffff;
+
     display: flex;
-    flex-direction: column;
+
     align-items: center;
+
     justify-content: center;
 
     padding: 0;
-    margin:0;
-    top: 0;
-    left: 0;
-    right: 0;
-    box-shadow: black;
 
-
-    
+    margin: 0;
 }
-
 
 
 /* Sidebar links */
@@ -1662,15 +769,12 @@ body {
 
     padding: 14px 15px;
 
-    margin-bottom: 30px;
+    margin-bottom: 15px;
 
     border-radius: 8px;
 
     transition: all 0.3s ease;
 }
-
-
-/* Hover */
 
 .sidebar a:hover {
     background: #e6f7fb;
@@ -1680,9 +784,6 @@ body {
     padding-left: 22px;
 }
 
-
-/* Active-style effect */
-
 .sidebar a:active {
     background: #0077b6;
 
@@ -1690,64 +791,99 @@ body {
 }
 
 
-/* =========================================
+/* =========================================================
    MAIN CONTENT
-========================================= */
-.page-header{
-    height: 100px;
-    margin-top: 100px;
-    text-align: center;
-    background: transparent;
-}
-
-.down-view{
-    background: rgba(255, 255, 255, 0.85);
-    text-align: center;
-    border-radius: 10px;
-}
- p{
-    font-size: 50px;
-}
+========================================================= */
 
 .main {
+    width: calc(100% - 230px);
+
     margin-left: 230px;
-    padding: 110px 30px 30px;
+
+    padding: 230px 30px 30px;
+
     min-height: 100vh;
 
     background-color: #7cd9f0;
+
     background-size: cover;
+
     background-position: center center;
+
     background-repeat: no-repeat;
+
     background-attachment: fixed;
 
     position: relative;
+
     z-index: 1;
 }
 
 
-/* =========================================
-   COMMON CARDS
-========================================= */
-.cards{
-    width: 500px;
-    height: 200px;
-    flex-direction: row;
-    display:flex;
-    justify-content:start;
-    gap: 200px;
-    align-items: center;
-    margin-left: 50px;
-    margin-right: 50px;
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.page-header {
+    width: 100%;
+
+    min-height: 100px;
+
+    margin-top: 0;
+
+    text-align: center;
+
+    background: transparent;
 }
 
-.card{
+.down-view {
+    width: 100%;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    text-align: center;
+
+    border-radius: 10px;
+
+    padding: 20px;
+}
+
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.cards {
+    width: 100%;
+
+    max-width: 1200px;
+
+    margin: 30px auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(250px, 1fr)
+    );
+
+    gap: 30px;
+}
+
+.card {
+    width: 100%;
+
+    min-height: 200px;
+
     background: #ffffff;
-    width: 300px;
-    height: 200PX;
-    align-items: center;
-    justify-content: center;
+
     display: flex;
-    font-size: 50px;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 30px;
 
     border-radius: 12px;
 
@@ -1755,42 +891,63 @@ body {
 
     margin-bottom: 20px;
 
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.08);
+
+    transition: 0.3s ease;
 }
-.card:hover{
+
+.card:hover {
     background-color: #ccf2e5;
 }
 
-.card-icon{
+.card-icon {
     width: 100px;
+
     height: 100px;
+
     display: flex;
 
+    align-items: center;
 
-}
-h3,p{
-    font-size: 20px;
-}
-.card1{
-    margin-left: 400px;
-    width:800px ;
-    height: 500px;
-    background-color: #eff0bb;
-    text-align: center;
     justify-content: center;
-    border-radius: 20px;
-    margin-top: 50px;
-}
-.card-format{
-    padding-top: 150px;
-    font-weight: bold;
-    
-    
 }
 
-/* =========================================
-   BUTTON DESIGN
-========================================= */
+
+/* =========================================================
+   CARD 1
+========================================================= */
+
+.card1 {
+    width: min(100%, 800px);
+
+    min-height: 400px;
+
+    margin: 50px auto;
+
+    background-color: #eff0bb;
+
+    text-align: center;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 20px;
+}
+
+.card-format {
+    padding: 30px;
+
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
 
 button,
 .btn {
@@ -1815,20 +972,20 @@ button,
     transition: 0.3s;
 }
 
-
 button:hover,
 .btn:hover {
     background: #005f8d;
 
     transform: translateY(-2px);
 
-    box-shadow: 0 5px 12px rgba(0, 119, 182, 0.25);
+    box-shadow:
+        0 5px 12px rgba(0, 119, 182, 0.25);
 }
 
 
-/* =========================================
+/* =========================================================
    HEADINGS
-========================================= */
+========================================================= */
 
 .main-content h1 {
     color: #0077b6;
@@ -1845,12 +1002,20 @@ button:hover,
 }
 
 
-/* =========================================
-   TABLE DESIGN
-========================================= */
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-container {
+    width: 100%;
+
+    overflow-x: auto;
+}
 
 table {
     width: 100%;
+
+    min-width: 600px;
 
     border-collapse: collapse;
 
@@ -1860,7 +1025,8 @@ table {
 
     overflow: hidden;
 
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    box-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.08);
 }
 
 th {
@@ -1884,9 +1050,9 @@ tr:hover {
 }
 
 
-/* =========================================
-   FORM DESIGN
-========================================= */
+/* =========================================================
+   GENERAL FORM
+========================================================= */
 
 input,
 select,
@@ -1906,6 +1072,8 @@ textarea {
     outline: none;
 
     font-size: 15px;
+
+    max-width: 100%;
 }
 
 input:focus,
@@ -1913,13 +1081,14 @@ select:focus,
 textarea:focus {
     border-color: #0077b6;
 
-    box-shadow: 0 0 5px rgba(0, 119, 182, 0.2);
+    box-shadow:
+        0 0 5px rgba(0, 119, 182, 0.2);
 }
 
 
-/* =========================================
+/* =========================================================
    SCROLLBAR
-========================================= */
+========================================================= */
 
 .sidebar::-webkit-scrollbar {
     width: 6px;
@@ -1932,57 +1101,165 @@ textarea:focus {
 }
 
 
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
+/* =========================================================
+   TABLET
+========================================================= */
 
-@media (max-width: 768px) {
+@media (max-width: 1000px) {
 
     .topbar {
-        height: 70px;
+        height: 160px;
     }
 
     .logo {
-        height: 70px;
-        width: 240px;
+        width: 230px;
+        min-width: 230px;
+        height: 160px;
     }
 
     .img1 {
-        width: 130px;
-        height: 55px;
+        width: 260px;
+        height: 160px;
     }
 
     .img2 {
-        width: 150px;
-        height: 70px;
+        left: 220px;
+        width: 350px;
+        height: 120px;
+    }
+
+    .img3 {
+        left: 350px;
+        width: 250px;
+        height: 140px;
+    }
+
+    .topbar-contact {
+        margin-right: 15px;
+    }
+
+    .topbar-contact a {
+        font-size: 14px;
     }
 
     .sidebar {
-        top: 70px;
-
-        width: 190px;
-
-        height: calc(100vh - 70px);
+        top: 160px;
+        width: 200px;
+        height: calc(100vh - 160px);
     }
 
-    .main-content {
-        margin-left: 190px;
+    .main {
+        width: calc(100% - 200px);
+        margin-left: 200px;
+        padding-top: 190px;
+    }
 
-        padding: 95px 20px 20px;
+    .home-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 
-@media (max-width: 500px) {
+/* =========================================================
+   MOBILE
+========================================================= */
 
-    .sidebar {
-        width: 65px;
+@media (max-width: 768px) {
 
-        padding: 15px 5px;
+    /* HEADER */
+
+    .topbar {
+        height: 120px;
     }
 
-    .sidebar h2 {
+    .logo {
+        width: 170px;
+        min-width: 170px;
+        height: 120px;
+    }
+
+    .img1 {
+        left: 0;
+        width: 180px;
+        height: 110px;
+    }
+
+    .img2 {
         display: none;
+    }
+
+    .img3 {
+        display: none;
+    }
+
+    .logo h3 {
+        display: none;
+    }
+
+
+    /* CONTACT */
+
+    .topbar-contact {
+        margin-left: auto;
+        margin-right: 10px;
+
+        gap: 6px;
+    }
+
+    .topbar-contact a {
+        font-size: 12px;
+
+        gap: 5px;
+    }
+
+    .topbar-contact i {
+        font-size: 16px;
+    }
+
+
+    /* NAVIGATION */
+
+    .slide {
+        height: 45px;
+
+        justify-content: flex-start;
+
+        gap: 5px;
+
+        padding: 0 8px;
+    }
+
+    .slide a {
+        min-width: auto;
+
+        height: 38px;
+
+        padding: 0 10px;
+
+        font-size: 14px;
+    }
+
+
+    /* SIDEBAR */
+
+    .sidebar {
+        top: 120px;
+
+        width: 65px;
+
+        height: calc(100vh - 120px);
+    }
+
+    .Menu h2 {
+        height: 55px;
+
+        font-size: 0;
+    }
+
+    .Menu h2::before {
+        content: "☰";
+
+        font-size: 25px;
     }
 
     .sidebar a {
@@ -1991,25 +1268,296 @@ textarea:focus {
         text-align: center;
 
         padding: 15px 5px;
+
+        margin-bottom: 5px;
     }
 
     .sidebar a::first-letter {
         font-size: 22px;
     }
 
-    .main-content {
+
+    /* MAIN */
+
+    .main {
+        width: calc(100% - 65px);
+
         margin-left: 65px;
 
-        padding: 90px 15px 15px;
+        padding:
+            180px
+            15px
+            20px;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        min-height: 350px;
+
+        padding: 40px 15px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .button {
+        padding: 12px 22px;
+
+        font-size: 15px;
+    }
+
+
+    /* HOME CARDS */
+
+    .home-cards {
+        width: calc(100% - 20px);
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+
+        margin: 30px auto;
+    }
+
+    .home-cards .card {
+        padding: 30px 20px;
+    }
+
+
+    /* PAGE */
+
+    .page-section {
+        width: calc(100% - 10px);
+
+        margin: 20px auto;
+
+        padding: 25px 18px;
+    }
+
+    .page-section h1 {
+        font-size: 28px;
+    }
+
+    .page-section h2 {
+        font-size: 22px;
+    }
+
+    .page-section p {
+        font-size: 15px;
+
+        line-height: 1.7;
+
+        text-align: left;
+    }
+
+
+    /* LOCATION */
+
+    .location-info {
+        padding: 20px;
+    }
+
+    .location-info h2 {
+        font-size: 21px;
+    }
+
+    .location-info p {
+        font-size: 15px;
+    }
+
+    .page-section iframe {
+        height: 300px;
+    }
+
+
+    /* JOB */
+
+    .job-card {
+        padding: 20px;
+    }
+
+    .job-card h2 {
+        font-size: 21px;
+    }
+
+    .job-card p {
+        font-size: 15px;
+    }
+
+    .job-card a {
+        width: 100%;
+
+        text-align: center;
+    }
+
+
+    /* CARD 1 */
+
+    .card1 {
+        width: 100%;
+
+        min-height: 300px;
+
+        margin: 30px auto;
+    }
+
+    .card-format {
+        padding: 20px;
+    }
+
+
+    /* TABLE */
+
+    .table-container {
+        width: 100%;
+
+        overflow-x: auto;
+    }
+
+
+    /* REPORT */
+
+    .report-result {
+        padding: 20px;
+    }
+
+    .report-result h2 {
+        font-size: 22px;
+    }
+
+    .report-result p {
+        font-size: 15px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .topbar {
+        height: 105px;
+    }
+
+    .logo {
+        width: 140px;
+        min-width: 140px;
+        height: 105px;
     }
 
     .img1 {
-        left: 5px;
-
-        width: 120px;
+        width: 145px;
+        height: 95px;
     }
 
-    .img2 {
-        display: none;
+    .topbar-contact {
+        margin-right: 5px;
+    }
+
+    .topbar-contact a {
+        font-size: 10px;
+    }
+
+    .topbar-contact i {
+        font-size: 13px;
+    }
+
+
+    .sidebar {
+        top: 105px;
+
+        width: 55px;
+
+        height: calc(100vh - 105px);
+    }
+
+    .main {
+        width: calc(100% - 55px);
+
+        margin-left: 55px;
+
+        padding:
+            165px
+            10px
+            15px;
+    }
+
+
+    .slide {
+        height: 40px;
+    }
+
+    .slide a {
+        height: 34px;
+
+        font-size: 12px;
+
+        padding: 0 8px;
+    }
+
+
+    .page-section {
+        width: 100%;
+
+        padding: 20px 15px;
+
+        margin: 15px auto;
+    }
+
+    .page-section h1 {
+        font-size: 25px;
+    }
+
+
+    .hero {
+        min-height: 320px;
+
+        padding: 30px 10px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+
+    .home-cards {
+        width: 100%;
+
+        padding: 0;
+
+        gap: 15px;
+    }
+
+    .home-cards .card {
+        padding: 25px 15px;
+    }
+
+
+    .location-info {
+        padding: 15px;
+    }
+
+    .page-section iframe {
+        height: 280px;
+    }
+
+
+    .card {
+        min-height: 160px;
+
+        padding: 15px;
     }
 }
